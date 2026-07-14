@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COCO PALETTE — Korean Fashion Boutique, Sydney</title>
+  <meta name="description" content="Coco Palette — a trendy Korean fashion boutique in Strathfield, Sydney. Minimalist, modern, neutral wardrobe essentials. Shop online or visit us at Strathfield Plaza." />
+
+  <!-- Local SEO structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ClothingStore",
+    "name": "Coco Palette",
+    "image": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d",
+    "description": "Trendy Korean fashion boutique in Sydney offering minimalist, neutral wardrobe essentials.",
+    "@id": "https://cocopalette.au",
+    "url": "https://cocopalette.au",
+    "telephone": "+61 2 9000 0000",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Shop 42, Strathfield Plaza, 11 The Boulevarde",
+      "addressLocality": "Strathfield",
+      "addressRegion": "NSW",
+      "postalCode": "2135",
+      "addressCountry": "AU"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "18:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "17:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "16:00" }
+    ]
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream:    '#F9F8F6',
+            sand:     '#EFEBE4',
+            greige:   '#DED8CE',
+            taupe:    '#B9AFA1',
+            charcoal: '#1C1B19',
+            ink:      '#33302B',
+          },
+          fontFamily: {
+            sans:    ['Jost', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['Cormorant Garamond', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #F9F8F6; color: #1C1B19; -webkit-font-smoothing: antialiased; }
+    .tracking-brand { letter-spacing: 0.35em; }
+    .tracking-wide2 { letter-spacing: 0.18em; }
+
+    /* Cart drawer */
+    .drawer { transition: transform .45s cubic-bezier(.4,0,.2,1); }
+    .overlay { transition: opacity .4s ease; }
+
+    /* Product image zoom on hover */
+    .product-media img { transition: transform .9s cubic-bezier(.2,.6,.2,1); }
+    .group:hover .product-media img { transform: scale(1.06); }
+
+    /* Toast */
+    .toast { transition: transform .4s cubic-bezier(.16,1,.3,1), opacity .4s ease; }
+
+    /* Insta overlay */
+    .insta-overlay { transition: opacity .45s ease; }
+
+    /* Subtle underline reveal for nav */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: ''; position: absolute; left: 0; bottom: -4px; height: 1px; width: 0;
+      background: currentColor; transition: width .35s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.6,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    ::selection { background: #1C1B19; color: #F9F8F6; }
+    input:focus { outline: none; }
+    .no-scroll { overflow: hidden; }
+  </style>
+</head>
+
+<body class="font-sans antialiased">
+
+  <!-- ============ ANNOUNCEMENT BAR ============ -->
+  <div class="bg-charcoal text-cream text-[11px] sm:text-xs tracking-wide2 font-light">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 text-center">
+      <span class="hidden sm:inline">Free shipping across Australia on orders over $150</span>
+      <span class="hidden sm:inline mx-3 text-taupe">|</span>
+      <span>Visit our Strathfield Plaza store</span>
+    </div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-greige/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+
+        <!-- Mobile menu button -->
+        <button id="menuBtn" class="lg:hidden -ml-1 p-2 text-charcoal" aria-label="Open menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Nav (desktop) -->
+        <nav class="hidden lg:flex items-center gap-9 text-[13px] tracking-wide2 font-light text-ink flex-1">
+          <a href="#shop" class="nav-link hover:text-charcoal transition">Shop All</a>
+          <a href="#trending" class="nav-link hover:text-charcoal transition">New Arrivals</a>
+          <a href="#insta" class="nav-link hover:text-charcoal transition">Accessories</a>
+          <a href="#visit" class="nav-link hover:text-charcoal transition">Our Store</a>
+        </nav>
+
+        <!-- Logo -->
+        <a href="#top" class="absolute left-1/2 -translate-x-1/2 select-none">
+          <span class="text-xl sm:text-2xl tracking-brand font-medium text-charcoal">COCO&nbsp;PALETTE</span>
+        </a>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-4 sm:gap-5 flex-1 justify-end">
+          <button id="searchBtn" class="p-1.5 text-charcoal hover:text-taupe transition" aria-label="Search">
+            <i data-lucide="search" class="w-[18px] h-[18px]"></i>
+          </button>
+          <button id="cartBtn" class="relative p-1.5 text-charcoal hover:text-taupe transition" aria-label="Open cart">
+            <i data-lucide="shopping-bag" class="w-[18px] h-[18px]"></i>
+            <span id="cartBadge"
+              class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-charcoal text-cream text-[10px] leading-4 text-center font-medium scale-0 transition-transform duration-300">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search bar (collapsible) -->
+    <div id="searchBar" class="hidden border-t border-greige/70 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-3">
+        <i data-lucide="search" class="w-4 h-4 text-taupe"></i>
+        <input type="text" placeholder="Search knits, denim, outerwear…"
+          class="w-full bg-transparent text-sm tracking-wide2 font-light placeholder:text-taupe py-1" />
+        <button id="searchClose" class="text-taupe hover:text-charcoal transition" aria-label="Close search">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav panel -->
+    <div id="mobileNav" class="hidden lg:hidden border-t border-greige/70 bg-cream">
+      <nav class="px-6 py-4 flex flex-col gap-4 text-sm tracking-wide2 font-light">
+        <a href="#shop" class="mobile-link">Shop All</a>
+        <a href="#trending" class="mobile-link">New Arrivals</a>
+        <a href="#insta" class="mobile-link">Accessories</a>
+        <a href="#visit" class="mobile-link">Our Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="relative">
+      <div class="relative h-[78vh] min-h-[520px] max-h-[860px] w-full overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=2000&q=80"
+             alt="Model in a soft neutral outfit" class="absolute inset-0 w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-r from-charcoal/35 via-charcoal/10 to-transparent"></div>
+
+        <div class="relative h-full max-w-7xl mx-auto px-6 sm:px-8 flex items-center">
+          <div class="max-w-lg text-cream reveal">
+            <p class="text-xs sm:text-sm tracking-brand font-light mb-5">SPRING / SUMMER '26</p>
+            <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-[1.05] font-medium mb-6">
+              Quietly<br />Considered.
+            </h1>
+            <p class="text-sm sm:text-base font-light tracking-wide2 leading-relaxed mb-9 max-w-md text-cream/90">
+              Korean-inspired essentials in a palette of cream, sand &amp; charcoal — designed in Seoul, styled in Sydney.
+            </p>
+            <a href="#trending"
+               class="inline-flex items-center gap-3 bg-cream text-charcoal px-9 py-4 text-xs tracking-wide2 font-medium hover:bg-charcoal hover:text-cream transition-all duration-300 group">
+              SHOP THE NEW SEASON
+              <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE / VALUES ============ -->
+    <section class="border-b border-greige/70 bg-sand/50">
+      <div class="max-w-7xl mx-auto px-6 py-5 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+        <div class="flex flex-col items-center gap-1.5"><i data-lucide="truck" class="w-4 h-4 text-taupe"></i><span class="text-[11px] tracking-wide2 font-light text-ink">FREE AU SHIPPING $150+</span></div>
+        <div class="flex flex-col items-center gap-1.5"><i data-lucide="refresh-ccw" class="w-4 h-4 text-taupe"></i><span class="text-[11px] tracking-wide2 font-light text-ink">30-DAY RETURNS</span></div>
+        <div class="flex flex-col items-center gap-1.5"><i data-lucide="leaf" class="w-4 h-4 text-taupe"></i><span class="text-[11px] tracking-wide2 font-light text-ink">RESPONSIBLE FABRICS</span></div>
+        <div class="flex flex-col items-center gap-1.5"><i data-lucide="store" class="w-4 h-4 text-taupe"></i><span class="text-[11px] tracking-wide2 font-light text-ink">STRATHFIELD BOUTIQUE</span></div>
+      </div>
+    </section>
+
+    <!-- ============ CURATED COLLECTIONS ============ -->
+    <section id="shop" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="text-center mb-12 reveal">
+        <p class="text-xs tracking-brand text-taupe font-light mb-3">CURATED FOR YOU</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-medium">The Collections</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <!-- Collection card -->
+        <a href="#trending" class="group relative block overflow-hidden reveal">
+          <div class="aspect-[3/4] overflow-hidden bg-greige">
+            <img src="https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&w=900&q=80"
+                 alt="Cozy knits" class="w-full h-full object-cover transition-transform duration-[900ms] group-hover:scale-105" />
+          </div>
+          <div class="absolute inset-0 bg-charcoal/10 group-hover:bg-charcoal/25 transition-colors"></div>
+          <div class="absolute bottom-0 left-0 p-6 text-cream">
+            <h3 class="font-display text-2xl font-medium mb-1">Cozy Knits</h3>
+            <span class="text-[11px] tracking-wide2 inline-flex items-center gap-2">EXPLORE <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i></span>
+          </div>
+        </a>
+
+        <a href="#trending" class="group relative block overflow-hidden reveal" style="transition-delay:.08s">
+          <div class="aspect-[3/4] overflow-hidden bg-greige">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80"
+                 alt="Tailored outerwear" class="w-full h-full object-cover transition-transform duration-[900ms] group-hover:scale-105" />
+          </div>
+          <div class="absolute inset-0 bg-charcoal/10 group-hover:bg-charcoal/25 transition-colors"></div>
+          <div class="absolute bottom-0 left-0 p-6 text-cream">
+            <h3 class="font-display text-2xl font-medium mb-1">Tailored Outerwear</h3>
+            <span class="text-[11px] tracking-wide2 inline-flex items-center gap-2">EXPLORE <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i></span>
+          </div>
+        </a>
+
+        <a href="#trending" class="group relative block overflow-hidden reveal" style="transition-delay:.16s">
+          <div class="aspect-[3/4] overflow-hidden bg-greige">
+            <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=80"
+                 alt="Effortless denim" class="w-full h-full object-cover transition-transform duration-[900ms] group-hover:scale-105" />
+          </div>
+          <div class="absolute inset-0 bg-charcoal/10 group-hover:bg-charcoal/25 transition-colors"></div>
+          <div class="absolute bottom-0 left-0 p-6 text-cream">
+            <h3 class="font-display text-2xl font-medium mb-1">Effortless Denim</h3>
+            <span class="text-[11px] tracking-wide2 inline-flex items-center gap-2">EXPLORE <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ TRENDING NOW ============ -->
+    <section id="trending" class="bg-sand/40 border-y border-greige/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="flex items-end justify-between mb-12 reveal">
+          <div>
+            <p class="text-xs tracking-brand text-taupe font-light mb-3">NEW ARRIVALS</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-medium">Trending Now</h2>
+          </div>
+          <a href="#shop" class="hidden sm:inline-flex items-center gap-2 text-xs tracking-wide2 font-light border-b border-charcoal/40 pb-1 hover:border-charcoal transition">
+            VIEW ALL <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <!-- Products injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INSTA-TO-SHOP ============ -->
+    <section id="insta" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="text-center mb-12 reveal">
+        <p class="text-xs tracking-brand text-taupe font-light mb-3 inline-flex items-center gap-2 justify-center">
+          <i data-lucide="instagram" class="w-3.5 h-3.5"></i> AS SEEN ON INSTAGRAM
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl font-medium">@cocopalette_au</h2>
+      </div>
+
+      <div id="instaGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+        <!-- Insta cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- ============ VISIT US / LOCAL SEO ============ -->
+    <section id="visit" class="bg-charcoal text-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80"
+                 alt="Coco Palette boutique storefront" class="w-full h-full object-cover" />
+          </div>
+        </div>
+
+        <div class="reveal">
+          <p class="text-xs tracking-brand text-taupe font-light mb-4">VISIT US IN SYDNEY</p>
+          <h2 class="font-display text-4xl sm:text-5xl font-medium mb-6 leading-tight">Come say hello.</h2>
+          <p class="text-sm font-light tracking-wide2 leading-relaxed text-cream/80 mb-8 max-w-md">
+            Touch the fabric, find your fit, and let our stylists curate your palette in person at our Strathfield boutique.
+          </p>
+
+          <div class="space-y-5 mb-9">
+            <div class="flex items-start gap-4">
+              <i data-lucide="map-pin" class="w-5 h-5 text-taupe mt-0.5 shrink-0"></i>
+              <p class="text-sm font-light tracking-wide2 leading-relaxed">
+                Shop 42, Strathfield Plaza<br />11 The Boulevarde, Strathfield NSW 2135
+              </p>
+            </div>
+            <div class="flex items-start gap-4">
+              <i data-lucide="clock" class="w-5 h-5 text-taupe mt-0.5 shrink-0"></i>
+              <div class="text-sm font-light tracking-wide2 leading-relaxed">
+                <p>Mon – Fri &nbsp;· &nbsp;10am – 6pm</p>
+                <p>Saturday &nbsp;· &nbsp;10am – 5pm</p>
+                <p>Sunday &nbsp;· &nbsp;11am – 4pm</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://www.google.com/maps/search/?api=1&query=Strathfield+Plaza+11+The+Boulevarde+Strathfield+NSW+2135"
+             target="_blank" rel="noopener"
+             class="inline-flex items-center gap-3 border border-cream/60 text-cream px-8 py-4 text-xs tracking-wide2 font-medium hover:bg-cream hover:text-charcoal transition-all duration-300 group">
+            GET DIRECTIONS
+            <i data-lucide="navigation" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-cream border-t border-greige/70">
+    <!-- Newsletter -->
+    <div class="border-b border-greige/70">
+      <div class="max-w-3xl mx-auto px-6 py-16 text-center reveal">
+        <h3 class="font-display text-3xl sm:text-4xl font-medium mb-3">Join the Palette</h3>
+        <p class="text-sm font-light tracking-wide2 text-ink/70 mb-8">Early access to new drops, in-store events &amp; 10% off your first order.</p>
+        <form id="newsletterForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <input type="email" required placeholder="Your email address"
+            class="flex-1 bg-transparent border border-greige px-5 py-3.5 text-sm tracking-wide2 font-light placeholder:text-taupe focus:border-charcoal transition" />
+          <button type="submit"
+            class="bg-charcoal text-cream px-8 py-3.5 text-xs tracking-wide2 font-medium hover:bg-ink transition whitespace-nowrap">
+            SUBSCRIBE
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Links -->
+    <div class="max-w-7xl mx-auto px-6 py-14 grid grid-cols-2 md:grid-cols-4 gap-10">
+      <div class="col-span-2 md:col-span-1">
+        <span class="text-lg tracking-brand font-medium text-charcoal">COCO&nbsp;PALETTE</span>
+        <p class="text-xs font-light tracking-wide2 text-ink/60 mt-4 leading-relaxed max-w-xs">
+          Korean-inspired minimalist fashion. Designed in Seoul, styled in Sydney.
+        </p>
+        <div class="flex gap-4 mt-6">
+          <a href="#" aria-label="Instagram" class="text-ink/70 hover:text-charcoal transition"><i data-lucide="instagram" class="w-[18px] h-[18px]"></i></a>
+          <a href="#" aria-label="Facebook" class="text-ink/70 hover:text-charcoal transition"><i data-lucide="facebook" class="w-[18px] h-[18px]"></i></a>
+          <a href="#" aria-label="Pinterest" class="text-ink/70 hover:text-charcoal transition"><i data-lucide="pen-tool" class="w-[18px] h-[18px]"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-[11px] tracking-brand text-taupe font-medium mb-5">SHOP</h4>
+        <ul class="space-y-3 text-[13px] font-light tracking-wide2 text-ink/80">
+          <li><a href="#shop" class="hover:text-charcoal transition">Shop All</a></li>
+          <li><a href="#trending" class="hover:text-charcoal transition">New Arrivals</a></li>
+          <li><a href="#insta" class="hover:text-charcoal transition">Accessories</a></li>
+          <li><a href="#trending" class="hover:text-charcoal transition">Sale</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-[11px] tracking-brand text-taupe font-medium mb-5">HELP</h4>
+        <ul class="space-y-3 text-[13px] font-light tracking-wide2 text-ink/80">
+          <li><a href="#" class="hover:text-charcoal transition">Shipping &amp; Returns</a></li>
+          <li><a href="#" class="hover:text-charcoal transition">Size Guide</a></li>
+          <li><a href="#" class="hover:text-charcoal transition">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-charcoal transition">Terms of Service</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-[11px] tracking-brand text-taupe font-medium mb-5">VISIT</h4>
+        <ul class="space-y-3 text-[13px] font-light tracking-wide2 text-ink/80">
+          <li>Shop 42, Strathfield Plaza</li>
+          <li>11 The Boulevarde</li>
+          <li>Strathfield NSW 2135</li>
+          <li><a href="#visit" class="hover:text-charcoal transition underline underline-offset-4">Opening hours</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-greige/70">
+      <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] tracking-wide2 font-light text-ink/50">
+        <p>© 2026 Coco Palette. All rights reserved.</p>
+        <p>Made with care in Sydney, Australia 🇦🇺</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div id="cartOverlay" class="overlay fixed inset-0 bg-charcoal/40 backdrop-blur-sm z-50 opacity-0 pointer-events-none"></div>
+
+  <aside id="cartDrawer"
+    class="drawer fixed top-0 right-0 h-full w-full sm:w-[420px] bg-cream z-[60] translate-x-full flex flex-col shadow-2xl">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-greige/70">
+      <h3 class="text-sm tracking-brand font-medium">YOUR BAG <span id="cartCount" class="text-taupe">(0)</span></h3>
+      <button id="cartClose" class="p-1.5 text-charcoal hover:text-taupe transition" aria-label="Close cart">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Empty state -->
+    <div id="cartEmpty" class="flex-1 flex flex-col items-center justify-center text-center px-8 gap-4">
+      <i data-lucide="shopping-bag" class="w-10 h-10 text-taupe"></i>
+      <p class="text-sm font-light tracking-wide2 text-ink/60">Your bag is empty.</p>
+      <button id="cartCloseEmpty" class="text-xs tracking-wide2 font-medium border-b border-charcoal pb-1 hover:text-taupe hover:border-taupe transition">
+        CONTINUE SHOPPING
+      </button>
+    </div>
+
+    <!-- Items -->
+    <div id="cartItems" class="hidden flex-1 overflow-y-auto px-6 py-4 divide-y divide-greige/60"></div>
+
+    <!-- Footer -->
+    <div id="cartFooter" class="hidden border-t border-greige/70 px-6 py-5 space-y-4">
+      <div class="flex items-center justify-between text-[11px] tracking-wide2 font-light text-ink/60">
+        <span>Shipping</span>
+        <span id="shipNote">Calculated at checkout</span>
+      </div>
+      <div class="flex items-center justify-between text-sm tracking-wide2 font-medium">
+        <span>SUBTOTAL</span>
+        <span id="cartTotal">$0.00 AUD</span>
+      </div>
+      <div id="shipBar" class="text-[11px] tracking-wide2 font-light text-taupe text-center"></div>
+      <button class="w-full bg-charcoal text-cream py-4 text-xs tracking-wide2 font-medium hover:bg-ink transition flex items-center justify-center gap-2">
+        CHECKOUT <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+      </button>
+      <button id="continueShop" class="w-full text-[11px] tracking-wide2 font-light text-ink/60 hover:text-charcoal transition">
+        or continue shopping
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============ TOAST ============ -->
+  <div id="toast"
+    class="toast fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 z-[70] bg-charcoal text-cream px-6 py-4 flex items-center gap-3 shadow-xl max-w-[90vw]">
+    <i data-lucide="check" class="w-4 h-4 text-greige"></i>
+    <span id="toastMsg" class="text-xs tracking-wide2 font-light"></span>
+  </div>
+
+  <script>
+    /* ---------------- DATA ---------------- */
+    const products = [
+      { id: 1, name: 'Oversized Wool Cardigan', price: 149.00, img: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80', tag: 'Bestseller' },
+      { id: 2, name: 'Pleated Midi Skirt',       price: 119.00, img: 'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=800&q=80', tag: 'New' },
+      { id: 3, name: 'Relaxed Linen Blazer',     price: 189.00, img: 'https://images.unsplash.com/photo-1548624313-0396c75f8e2d?auto=format&fit=crop&w=800&q=80', tag: '' },
+      { id: 4, name: 'High-Rise Wide Denim',     price: 129.00, img: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80', tag: 'New' },
+    ];
+
+    const insta = [
+      { img: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=80' },
+      { img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80' },
+      { img: 'https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?auto=format&fit=crop&w=800&q=80' },
+    ];
+
+    const fmt = n => '$' + n.toFixed(2) + ' AUD';
+    const cart = [];   // { key, id, name, price, size, qty, img }
+
+    /* ---------------- RENDER PRODUCTS ---------------- */
+    const grid = document.getElementById('productGrid');
+    products.forEach((p, i) => {
+      const card = document.createElement('div');
+      card.className = 'group reveal';
+      card.style.transitionDelay = (i * 0.06) + 's';
+      card.innerHTML = `
+        <div class="product-media relative aspect-[3/4] overflow-hidden bg-greige mb-4">
+          <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" />
+          ${p.tag ? `<span class="absolute top-3 left-3 bg-cream/95 text-charcoal text-[10px] tracking-wide2 font-medium px-3 py-1">${p.tag.toUpperCase()}</span>` : ''}
+          <button data-quick="${p.id}"
+            class="absolute bottom-0 inset-x-0 bg-charcoal/90 text-cream text-[11px] tracking-wide2 font-medium py-3.5 translate-y-full group-hover:translate-y-0 transition-transform duration-300 flex items-center justify-center gap-2">
+            <i data-lucide="eye" class="w-3.5 h-3.5"></i> QUICK VIEW
+          </button>
+        </div>
+        <div class="px-0.5">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <h3 class="text-[13px] tracking-wide2 font-light leading-snug">${p.name}</h3>
+          </div>
+          <p class="text-[13px] tracking-wide2 font-medium mb-3">${fmt(p.price)}</p>
+
+          <div class="flex items-center gap-2 mb-3" data-sizes="${p.id}">
+            ${['S','M','L'].map(s => `
+              <button data-size="${s}"
+                class="size-btn w-8 h-8 border border-greige text-[11px] tracking-wide2 font-light hover:border-charcoal transition ${s==='M'?'bg-charcoal text-cream border-charcoal':''}">${s}</button>
+            `).join('')}
+          </div>
+
+          <button data-add="${p.id}"
+            class="w-full border border-charcoal text-charcoal py-3 text-[11px] tracking-wide2 font-medium hover:bg-charcoal hover:text-cream transition-all duration-300">
+            ADD TO BAG
+          </button>
+        </div>`;
+      grid.appendChild(card);
+    });
+
+    /* ---------------- RENDER INSTA ---------------- */
+    const instaGrid = document.getElementById('instaGrid');
+    insta.forEach((it, i) => {
+      const el = document.createElement('div');
+      el.className = 'group relative aspect-square overflow-hidden bg-greige reveal';
+      el.style.transitionDelay = (i * 0.08) + 's';
+      el.innerHTML = `
+        <img src="${it.img}" alt="Instagram look" class="w-full h-full object-cover transition-transform duration-[900ms] group-hover:scale-105" />
+        <div class="insta-overlay absolute inset-0 bg-charcoal/40 opacity-0 group-hover:opacity-100 flex items-center justify-center">
+          <button data-shoplook class="bg-cream text-charcoal px-6 py-3 text-[11px] tracking-wide2 font-medium inline-flex items-center gap-2 hover:bg-charcoal hover:text-cream transition">
+            <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i> SHOP THIS LOOK
+          </button>
+        </div>`;
+      instaGrid.appendChild(el);
+    });
+
+    /* ---------------- SIZE SELECTION ---------------- */
+    document.addEventListener('click', e => {
+      const sizeBtn = e.target.closest('.size-btn');
+      if (sizeBtn) {
+        const wrap = sizeBtn.closest('[data-sizes]');
+        wrap.querySelectorAll('.size-btn').forEach(b => {
+          b.classList.remove('bg-charcoal','text-cream','border-charcoal');
+        });
+        sizeBtn.classList.add('bg-charcoal','text-cream','border-charcoal');
+      }
+    });
+
+    /* ---------------- ADD TO CART ---------------- */
+    document.addEventListener('click', e => {
+      const addBtn = e.target.closest('[data-add]');
+      if (!addBtn) return;
+      const id = +addBtn.dataset.add;
+      const p = products.find(x => x.id === id);
+      const sizeWrap = document.querySelector(`[data-sizes="${id}"]`);
+      const active = sizeWrap.querySelector('.size-btn.bg-charcoal');
+      const size = active ? active.dataset.size : 'M';
+      addToCart(p, size);
+      showToast(`${p.name} (${size}) added to your bag`);
+    });
+
+    // Quick view + shop-this-look reuse the add flow for prototype simplicity
+    document.addEventListener('click', e => {
+      const q = e.target.closest('[data-quick]');
+      if (q) {
+        const p = products.find(x => x.id === +q.dataset.quick);
+        addToCart(p, 'M');
+        showToast(`${p.name} (M) added to your bag`);
+        openCart();
+      }
+      if (e.target.closest('[data-shoplook]')) {
+        const p = products[Math.floor(Math.random()*products.length)];
+        addToCart(p, 'M');
+        showToast(`Look added — ${p.name}`);
+        openCart();
+      }
+    });
+
+    function addToCart(p, size) {
+      const key = p.id + '-' + size;
+      const existing = cart.find(c => c.key === key);
+      if (existing) existing.qty++;
+      else cart.push({ key, id: p.id, name: p.name, price: p.price, size, qty: 1, img: p.img });
+      renderCart();
+      bumpBadge();
+    }
+
+    function removeFromCart(key) {
+      const idx = cart.findIndex(c => c.key === key);
+      if (idx > -1) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function changeQty(key, delta) {
+      const item = cart.find(c => c.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) removeFromCart(key);
+      else renderCart();
+    }
+
+    /* ---------------- RENDER CART ---------------- */
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartEmptyEl = document.getElementById('cartEmpty');
+    const cartFooterEl = document.getElementById('cartFooter');
+    const FREE_SHIP = 150;
+
+    function renderCart() {
+      const count = cart.reduce((s, c) => s + c.qty, 0);
+      const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+
+      document.getElementById('cartBadge').textContent = count;
+      document.getElementById('cartCount').textContent = `(${count})`;
+      document.getElementById('cartTotal').textContent = fmt(total);
+
+      if (count === 0) {
+        cartEmptyEl.classList.remove('hidden');
+        cartEmptyEl.classList.add('flex');
+        cartItemsEl.classList.add('hidden');
+        cartFooterEl.classList.add('hidden');
+        document.getElementById('cartBadge').classList.remove('scale-100');
+        document.getElementById('cartBadge').classList.add('scale-0');
+        return;
+      }
+
+      cartEmptyEl.classList.add('hidden');
+      cartEmptyEl.classList.remove('flex');
+      cartItemsEl.classList.remove('hidden');
+      cartFooterEl.classList.remove('hidden');
+
+      cartItemsEl.innerHTML = cart.map(c => `
+        <div class="flex gap-4 py-4">
+          <div class="w-20 h-24 bg-greige overflow-hidden shrink-0">
+            <img src="${c.img}" alt="${c.name}" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between items-start gap-2">
+              <h4 class="text-[13px] tracking-wide2 font-light leading-snug pr-2">${c.name}</h4>
+              <button data-remove="${c.key}" class="text-taupe hover:text-charcoal transition shrink-0" aria-label="Remove">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <p class="text-[11px] tracking-wide2 text-ink/50 mt-1">Size ${c.size}</p>
+            <div class="flex items-center justify-between mt-3">
+              <div class="flex items-center border border-greige">
+                <button data-dec="${c.key}" class="w-7 h-7 flex items-center justify-center text-ink/70 hover:text-charcoal transition">−</button>
+                <span class="w-7 text-center text-[12px] tracking-wide2">${c.qty}</span>
+                <button data-inc="${c.key}" class="w-7 h-7 flex items-center justify-center text-ink/70 hover:text-charcoal transition">+</button>
+              </div>
+              <span class="text-[13px] tracking-wide2 font-medium">${fmt(c.price * c.qty)}</span>
+            </div>
+          </div>
+        </div>`).join('');
+
+      // Free shipping progress
+      const shipBar = document.getElementById('shipBar');
+      if (total >= FREE_SHIP) {
+        shipBar.innerHTML = `<span class="inline-flex items-center gap-1.5 text-charcoal"><i data-lucide="check" class="w-3.5 h-3.5"></i> You've unlocked free AU shipping!</span>`;
+      } else {
+        shipBar.textContent = `Add ${fmt(FREE_SHIP - total)} more for free shipping`;
+      }
+
+      lucide.createIcons();
+    }
+
+    // Cart item controls (delegated)
+    document.addEventListener('click', e => {
+      const rm = e.target.closest('[data-remove]'); if (rm) removeFromCart(rm.dataset.remove);
+      const inc = e.target.closest('[data-inc]');   if (inc) changeQty(inc.dataset.inc, +1);
+      const dec = e.target.closest('[data-dec]');   if (dec) changeQty(dec.dataset.dec, -1);
+    });
+
+    /* ---------------- BADGE BUMP ---------------- */
+    function bumpBadge() {
+      const badge = document.getElementById('cartBadge');
+      badge.classList.remove('scale-0');
+      badge.classList.add('scale-100');
+      badge.animate(
+        [{ transform: 'scale(1.4)' }, { transform: 'scale(1)' }],
+        { duration: 300, easing: 'cubic-bezier(.16,1,.3,1)' }
+      );
+    }
+
+    /* ---------------- DRAWER OPEN/CLOSE ---------------- */
+    const overlay = document.getElementById('cartOverlay');
+    const drawer  = document.getElementById('cartDrawer');
+
+    function openCart() {
+      overlay.classList.remove('pointer-events-none');
+      overlay.classList.add('opacity-100');
+      drawer.classList.remove('translate-x-full');
+      document.body.classList.add('no-scroll');
+    }
+    function closeCart() {
+      overlay.classList.add('pointer-events-none');
+      overlay.classList.remove('opacity-100');
+      drawer.classList.add('translate-x-full');
+      document.body.classList.remove('no-scroll');
+    }
+
+    document.getElementById('cartBtn').addEventListener('click', openCart);
+    document.getElementById('cartClose').addEventListener('click', closeCart);
+    document.getElementById('cartCloseEmpty').addEventListener('click', closeCart);
+    document.getElementById('continueShop').addEventListener('click', closeCart);
+    overlay.addEventListener('click', closeCart);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+
+    /* ---------------- TOAST ---------------- */
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2600);
+    }
+
+    /* ---------------- SEARCH ---------------- */
+    const searchBar = document.getElementById('searchBar');
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      searchBar.classList.toggle('hidden');
+      const input = searchBar.querySelector('input');
+      if (!searchBar.classList.contains('hidden')) input.focus();
+    });
+    document.getElementById('searchClose').addEventListener('click', () => searchBar.classList.add('hidden'));
+
+    /* ---------------- MOBILE NAV ---------------- */
+    const mobileNav = document.getElementById('mobileNav');
+    document.getElementById('menuBtn').addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileNav.classList.add('hidden')));
+
+    /* ---------------- NEWSLETTER ---------------- */
+    document.getElementById('newsletterForm').addEventListener('submit', e => {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Welcome to the Palette — check your inbox for 10% off');
+    });
+
+    /* ---------------- SCROLL REVEAL ---------------- */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    /* ---------------- INIT ICONS ---------------- */
+    lucide.createIcons();
+    renderCart();
+  </script>
+</body>
+</html>
